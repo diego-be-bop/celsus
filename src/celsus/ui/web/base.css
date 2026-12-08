@@ -1,0 +1,48 @@
+/* Layout shared by every skin. Skins (themes/*.css) set colours, fonts,
+   borders and decorations; they should not need to change this file. */
+
+@font-face { font-family: "VT323"; src: url("fonts/vt323.woff2") format("woff2"); }
+@font-face { font-family: "Silkscreen"; src: url("fonts/silkscreen.woff2") format("woff2"); }
+@font-face { font-family: "Michroma"; src: url("fonts/michroma.woff2") format("woff2"); }
+@font-face { font-family: "Varela Round"; src: url("fonts/varela-round.woff2") format("woff2"); }
+@font-face { font-family: "JetBrains Mono"; src: url("fonts/jetbrains-mono.woff2") format("woff2"); }
+
+* { box-sizing: border-box; min-width: 0; }
+html, body { margin: 0; height: 100%; overflow: hidden; }
+body { user-select: none; -webkit-font-smoothing: antialiased; }
+.defs { position: absolute; }
+button { font: inherit; cursor: pointer; }
+button:disabled { cursor: default; }
+input, textarea { font: inherit; user-select: text; }
+
+#app { position: relative; height: 100vh; display: flex; flex-direction: column; overflow: hidden; }
+.banner { display: flex; align-items: center; gap: 10px; flex: none; cursor: default; }
+.banner .grow { flex: 1; align-self: stretch; }
+.banner .grip:not(.grow) { display: none; }
+.disc { display: none; }
+.hotkey { white-space: nowrap; }
+.win { flex: none; }
+
+.searchrow { display: flex; gap: 10px; flex: none; }
+.field { flex: 1; display: flex; align-items: center; }
+.field input { flex: 1; border: 0; outline: 0; background: transparent; color: inherit; }
+.meter { display: none; }
+
+.body { flex: 1; display: grid; grid-template-columns: minmax(0, 5fr) minmax(0, 7fr); min-height: 0; }
+.pane { display: flex; flex-direction: column; min-height: 0; overflow: hidden; }
+.pane-title { flex: none; }
+#list { list-style: none; margin: 0; padding: 0; overflow-y: auto; flex: 1; }
+#list li { display: flex; justify-content: space-between; gap: 12px; white-space: nowrap; cursor: default; }
+#list li .name { overflow: hidden; text-overflow: ellipsis; }
+#list li .where { flex: none; }
+.bar { display: flex; align-items: center; gap: 6px; flex: none; }
+.header { flex: 1; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.code { flex: 1; margin: 0; overflow: auto; white-space: pre; tab-size: 4; user-select: text; }
+.editor { resize: none; border: 0; outline: 0; width: 100%; }
+mark { background: none; color: inherit; }
+
+.status { flex: none; overflow: hidden; white-space: nowrap; }
+.marquee { overflow: hidden; }
+.deco { display: none; position: absolute; pointer-events: none; z-index: 2; }
+
+::-webkit-scrollbar { width: 10px; height: 10px; }

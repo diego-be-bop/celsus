@@ -1,0 +1,45 @@
+[build-system]
+requires = ["setuptools>=77"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "celsus"
+version = "0.1.0"
+description = "A local, searchable personal memory for your code, notebooks and notes."
+readme = "README.md"
+license = "MIT"
+license-files = ["LICENSE", "src/celsus/ui/web/fonts/licenses/*.txt"]
+authors = [{ name = "Diego" }]
+keywords = ["search", "semantic-search", "code-search", "notebooks", "notes", "embeddings", "local-first"]
+classifiers = [
+    "Programming Language :: Python :: 3",
+    "Operating System :: Microsoft :: Windows",
+    "Environment :: Win32 (MS Windows)",
+    "Intended Audience :: Developers",
+    "Intended Audience :: Science/Research",
+    "Topic :: Utilities",
+]
+requires-python = ">=3.11"
+dependencies = [
+    "numpy>=1.26",
+    "fastembed>=0.4",
+    "pywebview>=5",
+]
+
+[project.urls]
+Repository = "https://github.com/diego-be-bop/celsus"
+
+[project.optional-dependencies]
+dev = ["pytest>=8"]
+
+[project.scripts]
+celsus = "celsus.cli:main"
+
+[tool.setuptools.packages.find]
+where = ["src"]
+
+[tool.setuptools.package-data]
+"celsus.ui" = ["web/*.html", "web/*.js", "web/*.css", "web/themes/*.css", "web/fonts/*.woff2", "web/fonts/licenses/*.txt"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]

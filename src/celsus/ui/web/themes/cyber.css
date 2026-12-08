@@ -1,0 +1,50 @@
+/* Cyber: the original Celsus look. Near-black navy, cyan line work, amber
+   for whatever is active, a red glow along the top. */
+:root { --bg: #0b0d16; --panel: #0f1320; --field: #111827; --fg: #d6f5f7; --cyan: #56d7e2;
+  --dim: #4d8791; --line: #2a6c77; --amber: #f2b233; --ink: #14100a; --red: #d2463f; }
+body { background: var(--bg); color: var(--fg); font: 14px/1.35 Bahnschrift, "Segoe UI", sans-serif; }
+#app { padding: 0 14px 8px; }
+
+.banner { height: 58px; margin: 0 -14px 14px; padding: 0 14px; position: relative;
+  background: linear-gradient(#521419, var(--bg)); border-bottom: 1px solid var(--red); }
+.banner::after { content: ""; position: absolute; left: 14px; bottom: -1px; width: 72px; height: 2px; background: var(--cyan); }
+.logo { font: 700 25px/1 Bahnschrift, "Segoe UI", sans-serif; color: #fff; text-transform: uppercase; letter-spacing: .02em; }
+.sub { color: var(--cyan); text-transform: uppercase; font-size: 14px; padding-top: 4px; }
+.hotkey { color: var(--amber); text-transform: uppercase; font-size: 13px; margin-right: 6px; }
+.win, .act { background: var(--panel); color: var(--cyan); border: 1px solid var(--line);
+  text-transform: uppercase; font: 12px/1 "Bahnschrift SemiCondensed", Bahnschrift, sans-serif; letter-spacing: .03em; }
+.win { height: 22px; min-width: 24px; padding: 0 6px; }
+.win:hover, .act:hover:not(:disabled) { background: var(--amber); color: var(--ink); border-color: var(--amber); }
+
+.searchrow { margin-bottom: 8px; }
+.field { background: var(--field); border: 1px solid var(--line); padding: 7px 14px; font-size: 20px; }
+.field:focus-within { border-color: var(--cyan); }
+.prompt::before { content: ">"; color: var(--amber); margin-right: 10px; }
+.field input { caret-color: var(--amber); }
+.field input::placeholder { color: var(--dim); }
+
+.body { gap: 8px; }
+.pane { background: var(--panel); border: 1px solid var(--line); }
+.pane-title { padding: 6px 10px; color: var(--cyan); font-size: 12px; text-transform: uppercase; border-bottom: 1px solid var(--line); }
+#list li { padding: 5px 8px; }
+#list li .where { color: var(--fg); }
+#list li.recent .name { color: var(--cyan); }
+#list li.on { background: var(--amber); color: var(--ink); }
+#list li.on .name, #list li.on .where { color: var(--ink); }
+.bar { padding: 5px 8px 5px 10px; border-bottom: 1px solid var(--line); }
+.header { color: var(--dim); font-size: 12px; text-transform: uppercase; }
+.header b { font-weight: 400; }
+.header .dir { margin-left: 8px; text-transform: none; }
+.act { padding: 5px 12px; }
+.act:disabled { color: #27474e; border-color: #27474e; }
+.code { padding: 10px 12px; font: 13px/1.5 "Cascadia Mono", Consolas, monospace; color: var(--fg); background: transparent; }
+mark { color: var(--amber); }
+body.editing .preview-pane { border-color: var(--amber); }
+body.editing .editor { background: #191406; color: var(--fg); caret-color: var(--amber); }
+body.editing .header { color: var(--amber); }
+
+.status { padding-top: 7px; color: var(--dim); font: 12px/1 "Bahnschrift SemiCondensed", Bahnschrift, sans-serif; text-transform: uppercase; letter-spacing: .03em; }
+#status[data-tone=warn] { color: var(--amber); }
+#status[data-tone=ok] { color: #7ee0b0; }
+::-webkit-scrollbar { background: var(--panel); }
+::-webkit-scrollbar-thumb { background: var(--line); }

@@ -1,0 +1,82 @@
+/* Frost: ice and chrome. Powder blue, glossy white panels, gel buttons,
+   an iridescent disc and a few sparkles. */
+:root { --ink: #0d2c63; --soft: #5d86c4; --line: #b9d6f6; --blue: #2f86f0; }
+body {
+  background: linear-gradient(160deg, #f3faff 0%, #cfe8ff 45%, #9fcbff 100%);
+  color: var(--ink); font: 15px/1.4 "Varela Round", "Segoe UI", sans-serif;
+}
+#app { padding: 14px 16px 10px; }
+
+.deco { display: block; fill: #fff; filter: drop-shadow(0 0 4px #7fb2f0); }
+.s1 { width: 26px; top: 6px; right: 150px; }
+.s2 { width: 14px; top: 34px; right: 190px; }
+.s3 { width: 18px; bottom: 26px; left: 10px; }
+
+.banner { height: 50px; margin-bottom: 10px; }
+.disc {
+  display: block; width: 40px; height: 40px; border-radius: 50%; flex: none;
+  background: radial-gradient(circle, #fff 0 13%, #cfd8e6 14% 18%, transparent 19%),
+    conic-gradient(#d6f0ff, #ffd6f3, #fff6c8, #c9ffe9, #c8d6ff, #f2d0ff, #d6f0ff);
+  box-shadow: 0 0 0 1px #9ab4d8, 0 2px 6px rgba(40, 90, 170, .25);
+}
+.logo {
+  font: 24px/1 Michroma, sans-serif; letter-spacing: .04em; text-transform: lowercase;
+  background: linear-gradient(#fff, #9fb7d8 45%, #3d5d92 52%, #c9dcf5);
+  -webkit-background-clip: text; background-clip: text; color: transparent;
+  -webkit-text-stroke: .6px #31528a;
+}
+.sub { color: var(--soft); font-size: 13px; padding-top: 6px; }
+.hotkey { font: 11px/1 Michroma, sans-serif; color: #3b6fc4; text-transform: uppercase; }
+.win {
+  width: 26px; height: 26px; border-radius: 50%; border: 0; color: #fff; font-size: 12px; line-height: 1;
+  background: linear-gradient(#a9dcff, #3d8ff0 50%, #226fdc 51%, #5fb0ff);
+  box-shadow: inset 0 1px 0 #e8f6ff, 0 1px 3px rgba(20, 80, 180, .45);
+}
+#btn-skin { width: auto; padding: 0 10px; border-radius: 999px; font-size: 11px; }
+#btn-quit { background: linear-gradient(#ffc4d8, #f06292 50%, #d8457a 51%, #ff8fb4); }
+
+.searchrow { margin-bottom: 12px; }
+.field {
+  gap: 10px; border-radius: 999px; padding: 9px 20px; background: #fff; font-size: 18px;
+  box-shadow: inset 0 2px 4px rgba(20, 60, 140, .22), 0 0 0 1px #8fb8ec;
+}
+.field:focus-within { box-shadow: inset 0 2px 4px rgba(20, 60, 140, .22), 0 0 0 2px var(--blue), 0 0 12px rgba(47, 134, 240, .35); }
+.prompt { width: 14px; height: 14px; border: 2px solid #3b78d8; border-radius: 50%; flex: none; }
+.field input::placeholder { color: #9db6d8; }
+
+.body { gap: 12px; }
+.pane { background: rgba(255, 255, 255, .86); border-radius: 16px; box-shadow: inset 0 0 0 1px var(--line), 0 6px 18px rgba(30, 80, 170, .12); }
+.pane-title { padding: 10px 16px 4px; font-size: 12px; color: var(--soft); }
+#list { padding: 4px 8px 8px; }
+#list li { padding: 6px 12px; border-radius: 999px; }
+#list li .where { color: var(--soft); }
+#list li.recent .name { color: var(--blue); }
+#list li.on {
+  color: #fff; background: linear-gradient(#8fd0ff, #2f86f0 50%, #1866d6 51%, #4aa3ff);
+  box-shadow: inset 0 1px 0 #d8f0ff, 0 2px 6px rgba(24, 102, 214, .4);
+}
+#list li.on .where, #list li.on .name { color: #e2f2ff; }
+#list li.on .name { color: #fff; }
+
+.bar { padding: 10px 12px; border-bottom: 1px solid #d3e5fa; }
+.header { color: var(--soft); font-size: 13px; }
+.header b { font-weight: 400; color: var(--ink); }
+.header .dir { opacity: .7; margin-left: 6px; }
+.act {
+  border: 0; border-radius: 999px; padding: 6px 14px; font-size: 13px; color: #fff;
+  background: linear-gradient(#a9dcff, #3d8ff0 50%, #226fdc 51%, #5fb0ff);
+  box-shadow: inset 0 1px 0 #e8f6ff, 0 1px 3px rgba(20, 80, 180, .45);
+}
+.act:hover:not(:disabled) { filter: brightness(1.08); }
+.act:disabled { color: #7d8ea8; background: linear-gradient(#f2f6fb, #d3dce8 50%, #c5d0de 51%, #e3eaf3); box-shadow: inset 0 1px 0 #fff; }
+.code { padding: 12px 16px; font: 13px/1.6 "JetBrains Mono", Consolas, monospace; color: var(--ink); background: transparent; }
+mark { color: #1866d6; background: #dcefff; border-radius: 3px; }
+body.editing .preview-pane { box-shadow: inset 0 0 0 2px #f5a3c7, 0 6px 18px rgba(216, 69, 122, .18); }
+body.editing .editor { background: #fff7fb; }
+body.editing .header b { color: #d8457a; }
+
+.status { padding: 8px 4px 0; text-align: center; font-size: 12px; color: #3b6fc4; }
+#status[data-tone=warn] { color: #c2185b; }
+#status[data-tone=ok] { color: #0f8a6a; }
+::-webkit-scrollbar-thumb { background: #b9d6f6; border-radius: 6px; border: 2px solid transparent; background-clip: padding-box; }
+::-webkit-scrollbar-track { background: transparent; }

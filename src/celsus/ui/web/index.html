@@ -1,0 +1,64 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Celsus Memory Search</title>
+<link rel="stylesheet" href="base.css">
+<link rel="stylesheet" href="themes/frost.css" id="skin">
+</head>
+<body>
+<svg width="0" height="0" class="defs" aria-hidden="true">
+  <symbol id="star" viewBox="0 0 20 20"><path d="M10 0C11 7 13 9 20 10 13 11 11 13 10 20 9 13 7 11 0 10 7 9 9 7 10 0Z"/></symbol>
+</svg>
+
+<div id="app">
+  <svg class="deco star s1" aria-hidden="true"><use href="#star"/></svg>
+  <svg class="deco star s2" aria-hidden="true"><use href="#star"/></svg>
+  <svg class="deco star s3" aria-hidden="true"><use href="#star"/></svg>
+
+  <header class="banner pywebview-drag-region">
+    <span class="grip pywebview-drag-region" aria-hidden="true"></span>
+    <span class="disc" aria-hidden="true"></span>
+    <span class="logo">Celsus</span>
+    <span class="sub">memory search</span>
+    <span class="grip grow pywebview-drag-region" aria-hidden="true"></span>
+    <span class="hotkey" id="hotkey"></span>
+    <button class="win" id="btn-skin" title="Change skin (Ctrl+T)">skin</button>
+    <button class="win" id="btn-hide" title="Hide (Esc)">_</button>
+    <button class="win" id="btn-quit" title="Quit (Ctrl+Q)">x</button>
+  </header>
+
+  <div class="searchrow">
+    <label class="field" for="q">
+      <span class="prompt" aria-hidden="true"></span>
+      <input id="q" type="text" spellcheck="false" autocomplete="off" placeholder="Search your code, notebooks and notes">
+    </label>
+    <div class="meter" id="meter">
+      <span class="k">hits</span><span class="v" id="m-hits">0</span>
+      <span class="k">model</span><span class="v" id="m-model">loading</span>
+      <span class="bars" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></span>
+    </div>
+  </div>
+
+  <main class="body">
+    <section class="pane list-pane">
+      <div class="pane-title" id="list-title">Recent searches</div>
+      <ul id="list" role="listbox" aria-label="Results"></ul>
+    </section>
+    <section class="pane preview-pane" id="preview">
+      <div class="bar">
+        <span class="header" id="header"></span>
+        <button class="act go" id="btn-open">Open in editor</button>
+        <button class="act" id="btn-edit">Edit here</button>
+        <button class="act" id="btn-save">Save</button>
+      </div>
+      <pre class="code" id="code"></pre>
+      <textarea class="code editor" id="editor" spellcheck="false" hidden></textarea>
+    </section>
+  </main>
+
+  <footer class="status"><div class="marquee"><span id="status"></span></div></footer>
+</div>
+<script src="app.js"></script>
+</body>
+</html>
